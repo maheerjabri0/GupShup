@@ -1,0 +1,6 @@
+{
+  "name": "AlgoChat",
+  "description": "Smart real-time private messaging web application powered by custom Data Structures and Algorithms implementations and an interactive DSA Lab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
