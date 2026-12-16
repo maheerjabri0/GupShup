@@ -246,11 +246,34 @@ export async function updateProfileFields(
   }
 }
 
-export async function touchLastSeen(profileId: string): Promise<void> {
+export async function touchLastSeen(profileId: string, at: Date = new Date()): Promise<void> {
   try {
-    await db.update(profiles).set({ lastSeen: new Date() }).where(eq(profiles.id, profileId));
+    await db.update(profiles).set({ lastSeen: at }).where(eq(profiles.id, profileId));
   } catch (error) {
     console.error('[DB] touchLastSeen failed:', error);
+  }
+}
+
+export async function listRecentOnlineProfileIds(
+  currentUserId: string,
+  since: Date,
+): Promise<string[]> {
+  try {
+    const rows = await db
+      .select({ id: profiles.id })
+      .from(profiles)
+      .where(gt(profiles.lastSeen, since))
+      .limit(250);
+    if (rows.length === 0) return [currentUserId];
+    const blocks = await getBlockRelations(currentUserId);
+    const ids = new Set<string>([currentUserId]);
+    for (const row of rows) {
+      if (!blocks.blockedBy.has(row.id)) ids.add(row.id);
+    }
+    return Array.from(ids);
+  } catch (error) {
+    console.error('[DB] listRecentOnlineProfileIds failed:', error);
+    return [currentUserId];
   }
 }
 

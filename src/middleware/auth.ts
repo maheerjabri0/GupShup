@@ -202,7 +202,8 @@ export function createRateLimiter(maxRequests: number, windowMs: number) {
   const hits = new Map<string, number[]>();
 
   return (req: Request, res: Response, next: NextFunction): void => {
-    const key = req.ip || 'unknown';
+    const nfIp = req.headers['x-nf-client-connection-ip'];
+    const key = (typeof nfIp === 'string' && nfIp.trim()) || req.ip || 'unknown';
     const now = Date.now();
     const cutoff = now - windowMs;
     const recent = (hits.get(key) ?? []).filter((ts) => ts > cutoff);

@@ -11,6 +11,8 @@ import type {
   OwnProfile,
   PublicProfile,
   SharedMediaItem,
+  SyncPayload,
+  WsTicketResponse,
 } from '../types/index.ts';
 import { auth } from './firebase.ts';
 
@@ -104,7 +106,20 @@ export const api = {
 
   logout: () => apiFetch<{ ok: boolean }>('/api/auth/logout', { method: 'POST' }),
 
-  createWsTicket: () => apiFetch<{ ticket: string }>('/api/ws-ticket', { method: 'POST' }),
+  createWsTicket: () => apiFetch<WsTicketResponse>('/api/ws-ticket', { method: 'POST' }),
+
+  pingPresence: () => apiFetch<{ ok: boolean }>('/api/presence/ping', { method: 'POST' }),
+
+  sync: (conversationId?: string | null) =>
+    apiFetch<SyncPayload>(
+      `/api/sync${conversationId ? `?conversationId=${encodeURIComponent(conversationId)}` : ''}`,
+    ),
+
+  sendTyping: (conversationId: string, isTyping: boolean) =>
+    apiFetch<{ ok: boolean }>(`/api/conversations/${conversationId}/typing`, {
+      method: 'POST',
+      body: JSON.stringify({ isTyping }),
+    }),
 
   updateProfile: (body: { fullName?: string; username?: string; bio?: string }) =>
     apiFetch<{ profile: OwnProfile }>('/api/profile', {

@@ -22,8 +22,12 @@ AlgoChat is a university-level Data Structures and Algorithms (DSA) semester pro
 
 ```text
 /
-├── server.ts                  # Express REST API, WebSocket server, Vite middleware
+├── server.ts                  # Standalone Node server (Express API + WebSockets + Vite)
+├── netlify.toml               # Netlify build, Functions, API rewrite, and SPA routing config
+├── netlify/functions/api.ts   # Serverless Express handler for Netlify Functions
+├── schema.sql                 # Idempotent PostgreSQL schema for Neon/Supabase/Netlify DB
 ├── src/
+│   ├── server/createApp.ts    # Shared Express REST API factory (WS + polling sync endpoints)
 │   ├── dsa/                   # Pure TypeScript DSA implementations (no external libs)
 │   │   ├── hashmap.ts         # Custom HashMap with separate chaining & hash trace
 │   │   ├── trie.ts            # Custom Trie with insert/search/startsWith/autocomplete/delete
@@ -93,3 +97,13 @@ Every protected API route verifies authentication and conversation membership be
    ```
 
 To send automated Firebase verification and password-reset emails for Email/Password accounts, enable the **Email/Password** provider in your Firebase Console under **Authentication → Sign-in method**. Google Sign-In works immediately out of the box.
+
+## Deploying to Netlify (Free)
+
+AlgoChat includes `netlify.toml`, `netlify/functions/api.ts`, and `schema.sql` so both the React frontend and Express API run on Netlify. Because Netlify Functions do not keep persistent WebSocket connections open, the app automatically switches to visibility-aware HTTP polling (`/api/sync` every 3 seconds) on Netlify while keeping WebSockets on Node servers.
+
+1. **Import your GitHub repository in Netlify** (build settings are read automatically from `netlify.toml`: command `npm run build:netlify`, publish `dist`, Node `22`).
+2. **Attach a free PostgreSQL database** — either enable **Netlify DB** directly inside your Netlify site (sets `NETLIFY_DATABASE_URL` automatically), or create a free **Neon** / **Supabase** database and add its connection string as `DATABASE_URL` under **Site configuration → Environment variables** *(for Supabase pooler URLs, add `SQL_SSL=no-verify` if a TLS certificate error occurs)*.
+3. **Redeploy** the site — all 7 PostgreSQL tables are created automatically during the Netlify build via `scripts/netlify-init-db.mjs` and `schema.sql` (no manual SQL step required; `npm run db:push` and `schema.sql` remain available if you prefer manual setup).
+4. *(Optional — for Google Sign-In)* Add your Netlify domain (e.g. `your-site.netlify.app`) under **Firebase Console → Authentication → Settings → Authorized domains**. Email/username and password sign-up works right away even without this step.
+

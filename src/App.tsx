@@ -78,6 +78,8 @@ function AuthenticatedWorkspace({ profile }: { profile: OwnProfile }) {
   const typingTimersRef = useRef<Map<string, number>>(new Map());
   const activeRouteRef = useRef(route);
   activeRouteRef.current = route;
+  const messagesByConvRef = useRef(messagesByConv);
+  messagesByConvRef.current = messagesByConv;
 
   const activeConversationId = route.section === 'chats' ? (route.conversationId ?? null) : null;
 
@@ -352,10 +354,75 @@ function AuthenticatedWorkspace({ profile }: { profile: OwnProfile }) {
     }
   }, [loadConversations, loadMessages]);
 
+  const handleSyncConversations = useCallback((rawList: ConversationSummary[]) => {
+    const viewingId =
+      activeRouteRef.current.section === 'chats' ? activeRouteRef.current.conversationId : null;
+    const nextList = viewingId
+      ? rawList.map((c) => (c.id === viewingId && c.unreadCount > 0 ? { ...c, unreadCount: 0 } : c))
+      : rawList;
+    setConversations((prev) => {
+      if (
+        prev.length === nextList.length &&
+        prev.every((c, i) => {
+          const n = nextList[i];
+          return (
+            c.id === n.id &&
+            c.updatedAt === n.updatedAt &&
+            c.unreadCount === n.unreadCount &&
+            c.lastMessage?.id === n.lastMessage?.id &&
+            c.lastMessage?.readAt === n.lastMessage?.readAt &&
+            c.peer.isOnline === n.peer.isOnline &&
+            c.peer.lastSeen === n.peer.lastSeen &&
+            c.peer.isBlocked === n.peer.isBlocked &&
+            c.peer.isBlockedBy === n.peer.isBlockedBy &&
+            c.peer.fullName === n.peer.fullName &&
+            c.peer.avatarUrl === n.peer.avatarUrl
+          );
+        })
+      ) {
+        return prev;
+      }
+      return nextList;
+    });
+  }, []);
+
+  const handleSyncMessages = useCallback(
+    (conversationId: string, nextMessages: ChatMessage[]) => {
+      const existing = messagesByConvRef.current[conversationId];
+      if (
+        existing &&
+        existing.length === nextMessages.length &&
+        existing.every((m, i) => m.id === nextMessages[i].id && m.readAt === nextMessages[i].readAt)
+      ) {
+        return;
+      }
+      if (existing) {
+        const prevIds = new Set(existing.map((m) => m.id));
+        const nextIds = new Set(nextMessages.map((m) => m.id));
+        const mediaChanged =
+          nextMessages.some(
+            (m) => !prevIds.has(m.id) && (m.messageType === 'image' || m.messageType === 'file'),
+          ) ||
+          existing.some(
+            (m) => !nextIds.has(m.id) && (m.messageType === 'image' || m.messageType === 'file'),
+          );
+        if (mediaChanged) {
+          void loadSharedMedia(conversationId);
+        }
+      }
+      setMessagesByConv((prev) => ({ ...prev, [conversationId]: nextMessages }));
+    },
+    [loadSharedMedia],
+  );
+
   const { onlineUserIds, sendEvent } = useRealtime({
     enabled: true,
+    currentUserId: profile.id,
+    activeConversationId,
     onEvent: handleWsEvent,
     onReconnect: handleReconnect,
+    onSyncConversations: handleSyncConversations,
+    onSyncMessages: handleSyncMessages,
   });
 
   // Merge live WebSocket presence into the DSA-sorted conversations list

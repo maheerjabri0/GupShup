@@ -69,7 +69,8 @@ function isEmailProviderDisabled(code: string): boolean {
   return (
     code === 'auth/operation-not-allowed' ||
     code === 'auth/configuration-not-found' ||
-    code === 'auth/admin-restricted-operation'
+    code === 'auth/admin-restricted-operation' ||
+    code === 'auth/unauthorized-domain'
   );
 }
 
@@ -125,6 +126,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       if (code === 'auth/popup-blocked') {
         throw new Error('Please allow popups for this page to sign in with Google.');
+      }
+      if (code === 'auth/unauthorized-domain') {
+        throw new Error(
+          `Add "${window.location.hostname}" to Firebase Console → Authentication → Settings → Authorized domains, or sign in with email and password.`,
+        );
       }
       throw error instanceof Error ? error : new Error('Google sign-in failed.');
     }

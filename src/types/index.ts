@@ -126,6 +126,20 @@ export type WsClientEvent =
   | { type: 'typing'; conversationId: string; isTyping: boolean }
   | { type: 'ping' };
 
+export interface WsTicketResponse {
+  ticket: string | null;
+  wsSupported: boolean;
+  pollIntervalMs?: number;
+}
+
+export interface SyncPayload {
+  serverTime: string;
+  onlineUserIds: string[];
+  conversations: ConversationSummary[];
+  messages?: ChatMessage[];
+  typingUserIds?: string[];
+}
+
 export interface QueuedMessageEvent {
   id: string;
   direction: 'outgoing' | 'incoming' | 'notification';
