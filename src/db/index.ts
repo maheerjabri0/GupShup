@@ -12,12 +12,34 @@ const isServerless = Boolean(process.env['NETLIFY'] || process.env['AWS_LAMBDA_F
 
 export function getExternalDbUrl(): string | undefined {
   const raw = process.env['NETLIFY_DATABASE_URL'] || process.env['DATABASE_URL'];
-  const trimmed = raw?.trim();
-  return trimmed ? trimmed : undefined;
+  if (!raw) return undefined;
+  let cleaned = raw.trim();
+  if (cleaned.toLowerCase().startsWith('psql ')) {
+    cleaned = cleaned.slice(5).trim();
+  }
+  if (
+    (cleaned.startsWith("'") && cleaned.endsWith("'")) ||
+    (cleaned.startsWith('"') && cleaned.endsWith('"'))
+  ) {
+    cleaned = cleaned.slice(1, -1).trim();
+  }
+  return cleaned || undefined;
+}
+
+function parseExternalDbUrl(raw?: string): URL | null {
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== 'postgres:' && parsed.protocol !== 'postgresql:') return null;
+    if (!parsed.hostname) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
 }
 
 export function isDatabaseConfigured(): boolean {
-  return Boolean(process.env['SQL_HOST']?.trim() || getExternalDbUrl());
+  return Boolean(process.env['SQL_HOST']?.trim() || parseExternalDbUrl(getExternalDbUrl()));
 }
 
 function resolveSsl(rawMode?: string | null, defaultForRemote = false): PoolConfig['ssl'] {
@@ -57,9 +79,8 @@ function buildPoolConfig(): PoolConfig {
   }
 
   // Fallback path for Netlify DB / Neon / Supabase when SQL_HOST is unset.
-  const externalUrl = getExternalDbUrl();
-  if (externalUrl) {
-    const parsed = new URL(externalUrl);
+  const parsed = parseExternalDbUrl(getExternalDbUrl());
+  if (parsed) {
     const isLocal = parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
     const sslMode = process.env['SQL_SSL'] || parsed.searchParams.get('sslmode');
     return {

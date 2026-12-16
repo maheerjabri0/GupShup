@@ -1,12 +1,12 @@
-# AlgoChat — Smart Messaging System Using Data Structures and Algorithms
+# GupShup — Smart Messaging System Using Data Structures and Algorithms
 
-AlgoChat is a university-level Data Structures and Algorithms (DSA) semester project combining a working real-time private messaging web application with from-scratch TypeScript DSA implementations and an interactive **DSA Lab**.
+GupShup is a university-level Data Structures and Algorithms (DSA) semester project combining a working real-time private messaging web application with from-scratch TypeScript DSA implementations and an interactive **DSA Lab**.
 
 ## Overview
 
 - **Real-Time Private Messaging**: Register or sign in, search for other real registered users by username, full name, or exact email, send text/emoji/image/file messages over WebSockets, reply to messages, delete your own messages, view read receipts and typing indicators, inspect shared media, and block/unblock accounts.
 - **Custom DSA Modules (Zero External DSA Libraries)**: Hash Map (separate chaining), Trie (prefix tree), Graph (adjacency list with BFS, DFS, shortest path, and mutual connections), Queue (linked list — no `Array.shift()`), Stack (linked list), and five Sorting algorithms (Bubble, Selection, Insertion, Merge, Quick — no `Array.prototype.sort()`).
-- **Interactive DSA Lab**: Six dedicated visualization screens with step-by-step playback, complexity analysis, and a toggle between isolated lab sample datasets and your live AlgoChat records.
+- **Interactive DSA Lab**: Six dedicated visualization screens with step-by-step playback, complexity analysis, and a toggle between isolated lab sample datasets and your live GupShup records.
 - **Zero Fake Users**: No fake accounts or synthetic chat conversations are seeded into the database; sample data exists strictly inside the DSA Lab.
 
 ## Technology Stack
@@ -16,7 +16,7 @@ AlgoChat is a university-level Data Structures and Algorithms (DSA) semester pro
 - **Database**: Cloud SQL for PostgreSQL + Drizzle ORM
 - **Authentication**: Firebase Authentication (Google Sign-In & optional Email/Password with email verification and password reset) plus server-side salted `scrypt` password hashing and SHA-256 hashed `HttpOnly` session cookies
 
-> **Workspace Stack Note**: Because this workspace runs React + Vite + Express with Cloud SQL for PostgreSQL and Firebase Authentication (rather than hosted Next.js + Supabase), AlgoChat implements the complete relational PostgreSQL schema, real-time WebSocket delivery, membership-gated attachment storage, and authentication natively on that stack.
+> **Workspace Stack Note**: Because this workspace runs React + Vite + Express with Cloud SQL for PostgreSQL and Firebase Authentication (rather than hosted Next.js + Supabase), GupShup implements the complete relational PostgreSQL schema, real-time WebSocket delivery, membership-gated attachment storage, and authentication natively on that stack.
 
 ## Project Structure
 
@@ -100,7 +100,7 @@ To send automated Firebase verification and password-reset emails for Email/Pass
 
 ## Deploying to Netlify (Free)
 
-AlgoChat includes `netlify.toml`, `netlify/functions/api.ts`, and `schema.sql` so both the React frontend and Express API run on Netlify. Because Netlify Functions do not keep persistent WebSocket connections open, the app automatically switches to visibility-aware HTTP polling (`/api/sync` every 3 seconds) on Netlify while keeping WebSockets on Node servers.
+GupShup includes `netlify.toml`, `netlify/functions/api.ts`, and `schema.sql` so both the React frontend and Express API run on Netlify. Because Netlify Functions do not keep persistent WebSocket connections open, the app automatically switches to visibility-aware HTTP polling (`/api/sync` every 3 seconds) on Netlify while keeping WebSockets on Node servers.
 
 1. **Import your GitHub repository in Netlify** (build settings are read automatically from `netlify.toml`: command `npm run build:netlify`, publish `dist`, Node `22`).
 2. **Attach a free PostgreSQL database** — either enable **Netlify DB** directly inside your Netlify site (sets `NETLIFY_DATABASE_URL` automatically), or create a free **Neon** / **Supabase** database and add its connection string as `DATABASE_URL` under **Site configuration → Environment variables** *(for Supabase pooler URLs, add `SQL_SSL=no-verify` if a TLS certificate error occurs)*.

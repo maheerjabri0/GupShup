@@ -420,7 +420,7 @@ export function TrieVisualizer({ profile, directory }: TrieVisualizerProps) {
               Autocomplete: O(L + K) · Space: O(N × L)
             </p>
             <p className="pt-1 leading-relaxed text-slate-600 dark:text-slate-400">
-              Powers instant autocomplete suggestions inside AlgoChat&apos;s Search Users view.
+              Powers instant autocomplete suggestions inside GupShup&apos;s Search Users view.
             </p>
           </div>
         </div>

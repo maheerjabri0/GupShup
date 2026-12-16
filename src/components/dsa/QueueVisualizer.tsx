@@ -357,7 +357,7 @@ export function QueueVisualizer({
             ) : (
               <div className="space-y-3">
                 <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                  Every message you send or receive in AlgoChat is enqueued into this real FIFO
+                  Every message you send or receive in GupShup is enqueued into this real FIFO
                   queue and drained automatically in arrival order.
                 </p>
                 <div className="flex gap-2">

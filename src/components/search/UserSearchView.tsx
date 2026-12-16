@@ -415,7 +415,7 @@ export function UserSearchView({
                     : 'No other users have registered yet.'}
                 </p>
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  AlgoChat never seeds fake user accounts. Register a second account in another
+                  GupShup never seeds fake user accounts. Register a second account in another
                   window to test live private messaging, or explore the DSA Lab for sample datasets.
                 </p>
               </div>

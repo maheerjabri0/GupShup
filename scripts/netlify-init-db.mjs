@@ -16,12 +16,21 @@ if (process.env['SQL_HOST']?.trim()) {
   process.exit(0);
 }
 
-const rawUrl = (
+let rawUrl = (
   process.env['NETLIFY_DATABASE_URL_UNPOOLED'] ||
   process.env['NETLIFY_DATABASE_URL'] ||
   process.env['DATABASE_URL'] ||
   ''
 ).trim();
+if (rawUrl.toLowerCase().startsWith('psql ')) {
+  rawUrl = rawUrl.slice(5).trim();
+}
+if (
+  (rawUrl.startsWith("'") && rawUrl.endsWith("'")) ||
+  (rawUrl.startsWith('"') && rawUrl.endsWith('"'))
+) {
+  rawUrl = rawUrl.slice(1, -1).trim();
+}
 
 if (!rawUrl) {
   console.log(

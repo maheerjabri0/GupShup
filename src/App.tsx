@@ -676,7 +676,7 @@ function AppGate() {
       <div className="flex h-screen w-full items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1020]">
         <div className="flex items-center gap-2.5 text-sm text-slate-600 dark:text-slate-400">
           <Loader2 className="h-4 w-4 animate-spin text-indigo-500" />
-          <span>Loading AlgoChat...</span>
+          <span>Loading GupShup...</span>
         </div>
       </div>
     );

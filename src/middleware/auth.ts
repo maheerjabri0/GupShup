@@ -11,7 +11,14 @@ import {
   findProfileBySessionHash,
 } from '../db/queries.ts';
 import type { profiles } from '../db/schema.ts';
-import { adminAuth } from '../lib/firebase-admin.ts';
+
+let cachedAdminAuth: Promise<import('firebase-admin/auth').Auth> | null = null;
+function getAdminAuth(): Promise<import('firebase-admin/auth').Auth> {
+  if (!cachedAdminAuth) {
+    cachedAdminAuth = import('../lib/firebase-admin.ts').then((m) => m.adminAuth);
+  }
+  return cachedAdminAuth;
+}
 
 export const SESSION_COOKIE_NAME = 'algochat_session';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -133,6 +140,7 @@ export async function requireIdentity(
       // Firebase ID tokens are 3-segment JWTs; opaque DB session tokens have no dots.
       if (token.split('.').length === 3) {
         try {
+          const adminAuth = await getAdminAuth();
           const decoded = await adminAuth.verifyIdToken(token);
           req.firebaseUser = decoded;
           req.authMethod = 'firebase';
@@ -140,7 +148,9 @@ export async function requireIdentity(
           if (existing) req.profile = existing;
           next();
           return;
-        } catch {
+        } catch (err) {
+          cachedAdminAuth = null;
+          console.error('[Auth] Firebase token verification failed:', err instanceof Error ? err.message : err);
           res.status(401).json({ error: 'Invalid or expired sign-in token.' });
           return;
         }

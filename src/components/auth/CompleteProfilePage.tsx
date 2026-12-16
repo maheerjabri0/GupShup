@@ -64,7 +64,7 @@ export function CompleteProfilePage() {
     setSubmitting(true);
     try {
       await completeProfileSetup({ fullName: fullName.trim(), username: normalized, bio });
-      toast.success('Profile ready. Welcome to AlgoChat.');
+      toast.success('Profile ready. Welcome to GupShup.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save profile.');
     } finally {
@@ -168,7 +168,7 @@ export function CompleteProfilePage() {
             </Button>
             <Button type="submit" className="flex-1" disabled={submitting || status === 'taken'}>
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-              Continue to AlgoChat
+              Continue to GupShup
             </Button>
           </div>
         </form>

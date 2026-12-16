@@ -320,7 +320,7 @@ export function SettingsView({
                       Dark mode
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Switch between AlgoChat&apos;s dark slate workspace and light theme.
+                      Switch between GupShup&apos;s dark slate workspace and light theme.
                     </p>
                   </div>
                   <Switch

@@ -41,7 +41,7 @@ export function AlgoChatLogo({ className, compact = false }: AlgoChatLogoProps) 
       </svg>
       {!compact && (
         <span className="font-display text-[17px] font-bold tracking-tight text-slate-900 dark:text-slate-50">
-          AlgoChat
+          GupShup
         </span>
       )}
     </span>

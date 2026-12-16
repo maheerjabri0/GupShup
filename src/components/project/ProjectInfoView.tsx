@@ -150,7 +150,7 @@ export function ProjectInfoView({
               Data Structures and Algorithms Semester Project
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-              AlgoChat — Smart Messaging System Using Data Structures and Algorithms
+              GupShup — Smart Messaging System Using Data Structures and Algorithms
             </h2>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               A full-stack real-time private messaging application combined with an interactive
@@ -168,7 +168,7 @@ export function ProjectInfoView({
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 Modern chat platforms rely heavily on foundational data structures for instant user
                 lookup, prefix autocomplete, message ordering, connection discovery, and undoable
-                navigation. AlgoChat implements these structures from scratch in TypeScript without
+                navigation. GupShup implements these structures from scratch in TypeScript without
                 external DSA libraries and wires them directly into a working PostgreSQL-backed
                 messaging platform.
               </p>
@@ -181,7 +181,7 @@ export function ProjectInfoView({
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 University DSA projects are often isolated console programs detached from real
                 applications, leaving students unsure how abstract concepts like separate chaining,
-                prefix trees, or linked-list queues perform inside user-facing systems. AlgoChat
+                prefix trees, or linked-list queues perform inside user-facing systems. GupShup
                 solves this by unifying genuine real-time messaging with transparent, step-by-step
                 visual inspection.
               </p>
@@ -346,7 +346,7 @@ export function ProjectInfoView({
                     <th className="py-2.5 pr-3 font-medium">Average</th>
                     <th className="py-2.5 pr-3 font-medium">Worst</th>
                     <th className="py-2.5 pr-4 font-medium">Space</th>
-                    <th className="py-2.5 font-medium">AlgoChat Usage</th>
+                    <th className="py-2.5 font-medium">GupShup Usage</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">

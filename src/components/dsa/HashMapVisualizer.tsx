@@ -155,7 +155,7 @@ export function HashMapVisualizer({ profile, directory }: HashMapVisualizerProps
                 : 'text-slate-600 dark:text-slate-400'
             }`}
           >
-            Live AlgoChat users ({directory.length + 1})
+            Live GupShup users ({directory.length + 1})
           </button>
         </div>
       </div>
@@ -404,7 +404,7 @@ export function HashMapVisualizer({ profile, directory }: HashMapVisualizerProps
               Worst case: O(n) · Space: O(n + m)
             </p>
             <p className="pt-1 leading-relaxed text-slate-600 dark:text-slate-400">
-              In AlgoChat, loaded user records are indexed into a Hash Map so profile lookups by
+              In GupShup, loaded user records are indexed into a Hash Map so profile lookups by
               username or UUID avoid scanning the full list.
             </p>
           </div>

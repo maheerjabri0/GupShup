@@ -191,7 +191,7 @@ export function AuthPage() {
       toast.success(
         verificationSent
           ? 'Account created. A verification email has been sent.'
-          : 'Account created. Welcome to AlgoChat.',
+          : 'Account created. Welcome to GupShup.',
       );
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : 'Registration failed.');
@@ -241,7 +241,7 @@ export function AuthPage() {
           <span className="inline-flex items-center gap-2.5">
             <AlgoChatLogo compact />
             <span className="font-display text-lg font-bold tracking-tight text-white">
-              AlgoChat
+              GupShup
             </span>
           </span>
         </div>
@@ -294,7 +294,7 @@ export function AuthPage() {
                   Reset your password
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
-                  Enter the email address associated with your AlgoChat account.
+                  Enter the email address associated with your GupShup account.
                 </p>
               </div>
 
@@ -340,7 +340,7 @@ export function AuthPage() {
             <div className="space-y-6">
               <div className="space-y-1.5">
                 <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-                  {mode === 'login' ? 'Sign in to AlgoChat' : 'Create your account'}
+                  {mode === 'login' ? 'Sign in to GupShup' : 'Create your account'}
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-400">
                   {mode === 'login'
